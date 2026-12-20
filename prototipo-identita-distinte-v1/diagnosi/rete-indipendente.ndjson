@@ -1,5 +1,0 @@
-{"step":"ambiente","data":{"product":"Chrome/159.0.8154.107","node":"v22.13.0","mode":"rete","offline":"CDP + proxy di scarto + DNS disabilitato","pipe":true}}
-{"step":"rete pagina","data":{"width":1440,"height":1000,"mobile":false,"routes":["","coding","raggio","esercizi","galleria","sala-1","sala-2","demo"],"local":1,"unexpected":[],"errors":[]}}
-{"step":"rete pagina","data":{"width":390,"height":844,"mobile":true,"routes":["","coding","raggio","esercizi","galleria","sala-1","sala-2","demo"],"local":1,"unexpected":[],"errors":[]}}
-{"step":"rete pagina","data":{"width":390,"height":844,"mobile":true,"noJs":true,"routes":["demo","galleria"],"local":1,"unexpected":[],"errors":[]}}
-{"step":"PASS rete indipendente","data":"CSP allineata; osservate solo richieste del documento locale"}

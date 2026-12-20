@@ -1,4 +1,0 @@
-/* La maschera non esiste nel CSS base: senza JS resta il visual intero. */
-@media (prefers-reduced-motion: reduce) {
-  img[data-bande-visual] { clip-path: none !important; }
-}
