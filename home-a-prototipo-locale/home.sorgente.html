@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @@SCRIPT_HASHES@@; style-src @@STYLE_HASH@@; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Giovanni Nuzzi — Portfolio</title>
+<link rel="icon" href="data:,">
+<style>
+@@FONT_FACES@@
+@@BANDE_CSS@@
+:root { --ink:#101010; --paper:#f8f8f8; --gutter:clamp(1rem,3.75vw,3.5rem); --content:1440px; color-scheme:light; }
+*, *::before, *::after { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:400 1rem/1.5 Poppins, sans-serif; }
+img { display:block; max-width:100%; }
+a { color:inherit; touch-action:manipulation; text-underline-offset:.19em; }
+a:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+h1:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+.limit { width:min(100%,var(--content)); margin-inline:auto; }
+.inset { padding-inline:var(--gutter); }
+.rule { border-bottom:1px solid var(--ink); }
+[hidden] { display:none !important; }
+.site-header { display:flex; align-items:center; justify-content:space-between; gap:.3rem 1rem; flex-wrap:wrap; margin-inline:var(--gutter); padding-block:.5rem; }
+.brand { display:flex; align-items:baseline; gap:.8rem; }
+.brand strong { font-weight:700; font-size:1.17rem; }
+.nav { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem clamp(.62rem,2.1vw,1.9rem); font-size:.875rem; }
+.nav a { font-weight:600; }
+.nav a,.nav span { display:inline-flex; align-items:center; min-height:2.75rem; }
+.nav .lang { font-size:.75rem; }
+.hero { padding-top:clamp(1.35rem,3.3vw,3rem); }
+.hero h1 { margin:0 0 .22em; font-weight:700; font-size:clamp(2.1rem,11.3vw,9.9rem); line-height:1.04; letter-spacing:-.043em; }
+.hero-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1.5rem; margin-bottom:clamp(1.15rem,2.1vw,1.9rem); }
+.role { margin:0; font-size:clamp(1rem,2.05vw,1.65rem); font-weight:600; }
+.place { margin:.25rem 0 0; }
+.cta { display:inline-flex; align-items:center; gap:1rem; padding:.7rem 1rem; min-height:2.75rem; text-decoration:none; font-weight:600; color:white; background:var(--ink); }
+.arrow { display:inline-block; flex:none; width:1.05em; height:1em; stroke:currentColor; fill:none; stroke-width:1.5; }
+.sviluppo { display:flex; align-items:center; flex-wrap:wrap; column-gap:clamp(1rem,4vw,3rem); border-block:1px solid var(--ink); padding:.3rem 0; }
+.sviluppo a { display:inline-flex; align-items:center; min-height:2.75rem; gap:.65rem; font-size:clamp(1.2rem,2.4vw,1.8rem); font-weight:600; text-decoration:none; }
+.sviluppo a:hover,.cta:hover,.back:hover { text-decoration:underline; }
+.sviluppo p { margin:0; }
+.works-heading { margin:0; padding-block:.8rem .55rem; font-size:clamp(1rem,1.6vw,1.3rem); font-weight:500; }
+.fascia { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.tile,.tile a { display:block; min-width:0; }
+.tile { position:relative; }
+.tile a { text-decoration:none; }
+.tile a:hover .titolo { text-decoration:underline; }
+.tile a:focus-visible { position:relative; z-index:2; outline-offset:-3px; }
+.campo { position:relative; height:clamp(15rem,43.85vw,38rem); }
+.campo img { width:100%; height:100%; object-fit:contain; object-position:var(--ox,50%) var(--oy,50%); }
+.tile:nth-child(1) { --ox:35%; --oy:43%; }
+.tile:nth-child(2) { --ox:49%; --oy:40%; }
+.tile:nth-child(3) { --ox:94%; --oy:51%; }
+.tile:nth-child(4) { --ox:53%; --oy:50%; }
+html[data-motion] .campo { margin-inline:-9.583%; clip-path:polygon(0% 0%,84% 0%,100% 100%,16% 100%); }
+html[data-motion] .tile:nth-child(4n+1) .campo { margin-left:0; clip-path:polygon(0% 0%,82.5% 0%,100% 100%,0% 100%); }
+html[data-motion] .tile:nth-child(4n) .campo { margin-right:0; clip-path:polygon(0% 0%,100% 0%,100% 100%,17.5% 100%); }
+html[data-motion] .campo img { object-fit:cover; }
+.seam { display:none; position:absolute; pointer-events:none; top:0; right:-9.583%; width:19.166%; height:clamp(15rem,43.85vw,38rem); z-index:1; stroke:var(--ink); }
+html[data-motion] .tile:not(:nth-child(4n)) .seam { display:block; }
+.badge { position:absolute; z-index:1; top:.85rem; left:clamp(.65rem,2vw,2rem); pointer-events:none; padding:.14rem .55rem; color:white; background:var(--ink); font-size:.875rem; font-weight:500; }
+.caption { display:block; padding:.75rem clamp(.6rem,2.4vw,2.2rem) 1rem; }
+.ambito,.titolo,.scope { display:block; }
+.ambito { font-size:clamp(.92rem,1.65vw,1.32rem); font-weight:600; line-height:1.33; }
+.titolo { margin-top:.4rem; font-weight:500; }
+.scope { font-size:.75rem; margin-top:.2rem; }
+.secondary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-inline:var(--gutter); border-top:1px solid var(--ink); padding-block:1.15rem 1.7rem; }
+.secondary h2,.secondary p { margin:0; }
+.secondary h2 { font-size:1.13rem; font-weight:600; }
+.site-footer { padding-block:1rem 1.55rem; color:var(--ink); }
+.process { border-block:1px solid var(--ink); padding-block:.7rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.15rem 1rem; }
+.site-footer .cta { margin-top:1rem; }
+.site-footer p { margin:0; }
+#colorspaces { display:none; }
+html:not([data-view]) #colorspaces:target { display:block; }
+html:not([data-view]) #colorspaces:target + #home { display:none; }
+html[data-view="case"] #colorspaces, html[data-view="home"] #home { display:block; }
+html[data-view="home"] #colorspaces, html[data-view="case"] #home { display:none; }
+.case { padding-top:clamp(.7rem,2.3vw,2rem); padding-bottom:1.6rem; }
+.back { display:inline-flex; align-items:center; gap:.55rem; min-height:2.75rem; font-weight:600; text-decoration:none; }
+.case-kicker { margin:clamp(.5rem,1.6vw,1.6rem) 0 .25rem; font-weight:500; }
+.case h1 { margin:0 0 .35em; font-size:clamp(2.3rem,7.1vw,6.1rem); line-height:1.08; letter-spacing:-.038em; }
+/* Il visual può attraversarne la zona, non coprire titolo e comando. */
+.case :is(.back,.case-kicker,h1) { position:relative; z-index:5; width:fit-content; background:var(--paper); }
+.case figure { margin:0; }
+#fermo { width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.case figcaption { padding:.85rem 0 1rem; border-bottom:1px solid var(--ink); font-weight:500; }
+[data-raccordo] { position:fixed; z-index:4; inset:0; pointer-events:none; }
+[data-raccordo] img { position:absolute; max-width:none; }
+html[data-raccordo-attivo] #fermo { opacity:0; }
+@media (max-width:640px) {
+  .site-header { column-gap:.65rem; }
+  .brand { gap:.4rem; font-size:.875rem; }
+  .nav { font-size:.78rem; }
+  .sviluppo { display:block; padding-bottom:.6rem; }
+  .fascia { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .campo,.seam { height:clamp(10rem,49vw,15rem); }
+  html[data-motion] .tile:nth-child(odd) .campo { margin-left:0; clip-path:polygon(0% 0%,82.5% 0%,100% 100%,0% 100%); }
+  html[data-motion] .tile:nth-child(even) .campo { margin-right:0; clip-path:polygon(0% 0%,100% 0%,100% 100%,17.5% 100%); }
+  html[data-motion] .tile:nth-child(even) .seam { display:none; }
+  .secondary { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-motion] .tile .campo { margin:0; clip-path:none; }
+  html[data-motion] .tile .campo img { object-fit:contain; }
+  html[data-motion] .tile .seam, [data-raccordo] { display:none !important; }
+  html[data-raccordo-attivo] #fermo { opacity:1; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" hidden aria-hidden="true"><defs>
+  <symbol id="freccia" viewBox="0 0 20 18"><path d="M1 9h17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="freccia-indietro" viewBox="0 0 20 18"><path d="M19 9H2m6-6L2 9l6 6"/></symbol>
+</defs></svg>
+<div class="limit">
+  <header class="site-header rule">
+    <div class="brand"><strong>GN.</strong><span>Portfolio</span></div>
+    <nav class="nav" aria-label="Sezioni del portfolio">
+      <a id="nav-lavoro" href="#lavori">Lavoro</a><span>Chi sono</span><span>Contatto</span><span class="lang">IT</span>
+    </nav>
+  </header>
+  <main class="case inset" id="colorspaces" aria-labelledby="titolo-colorspaces">
+    <a class="back" id="indietro" href="#apri-colorspaces"><svg class="arrow" aria-hidden="true"><use href="#freccia-indietro"/></svg>Indietro ai lavori</a>
+    <p class="case-kicker">03 / Video e motion</p>
+    <h1 id="titolo-colorspaces" tabindex="-1">Colorspaces</h1>
+    <figure>
+      <img id="fermo" src="@@COLORSPACES@@" width="1920" height="1080" alt="HAL su fondo ciano, decentrato a destra">
+      <figcaption>Fermo dal video</figcaption>
+    </figure>
+  </main>
+  <main id="home" aria-labelledby="firma">
+    <section class="hero inset">
+      <h1 id="firma">Giovanni Nuzzi</h1>
+      <div class="hero-row"><div><p class="role">Render 3D, animazione, video e grafica</p><p class="place">Brescia, Milano e da remoto</p></div>
+      <a class="cta" href="#lavori">Vedi i lavori <svg class="arrow" aria-hidden="true"><use href="#freccia"/></svg></a></div>
+      <div class="sviluppo">
+        <a href="#servizio-web">Sviluppo web <svg class="arrow" aria-hidden="true"><use href="#freccia"/></svg></a>
+        <p>Siti e progetti web su misura</p>
+      </div>
+    </section>
+    <section id="lavori" aria-labelledby="titolo-lavori">
+      <h2 class="works-heading inset" id="titolo-lavori" tabindex="-1">Lavori selezionati</h2>
+      <div class="fascia">
+        <article class="tile">
+          <div class="campo"><img src="@@BNB@@" width="1080" height="1350" data-bande-visual alt="Interno con cucina, luce naturale e tavolo da pranzo"></div>
+          <span class="badge" aria-hidden="true">01</span><svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 100" vector-effect="non-scaling-stroke"/></svg>
+          <div class="caption"><span class="ambito">01 Architettura<br>e interni</span><span class="titolo">Interno B&amp;B</span><small class="scope">Fuori perimetro del prototipo</small></div>
+        </article>
+        <article class="tile">
+          <div class="campo"><img src="@@LOKHEN@@" width="1080" height="1440" data-bande-visual alt="Render di una cisterna Lokhen su sfondo giallo"></div>
+          <span class="badge" aria-hidden="true">02</span><svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 100" vector-effect="non-scaling-stroke"/></svg>
+          <div class="caption"><span class="ambito">02 Prodotto<br>e animazione 3D</span><span class="titolo">Lokhen</span><small class="scope">Fuori perimetro del prototipo</small></div>
+        </article>
+        <article class="tile">
+          <a id="apri-colorspaces" href="#colorspaces" aria-labelledby="ambito-color nome-color">
+            <div class="campo"><img id="fotogramma" src="@@COLORSPACES@@" width="1920" height="1080" data-bande-visual alt=""></div>
+            <span class="badge" aria-hidden="true">03</span>
+            <span class="caption"><span class="ambito" id="ambito-color">03 Video<br>e motion</span><span id="nome-color" class="titolo">Colorspaces</span></span>
+          </a>
+          <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 100" vector-effect="non-scaling-stroke"/></svg>
+        </article>
+        <article class="tile">
+          <div class="campo"><img src="@@MAGGICO@@" width="489" height="545" data-bande-visual alt="Pannello originale dello studio cromatico Maggico"></div>
+          <span class="badge" aria-hidden="true">04</span>
+          <div class="caption"><span class="ambito">04 Grafica<br>e identità</span><span class="titolo">Maggico</span><small class="scope">Fuori perimetro del prototipo</small></div>
+        </article>
+      </div>
+    </section>
+    <div class="secondary">
+      <section id="servizio-web"><h2>Sviluppo web</h2><p>Siti e progetti web su misura</p></section>
+      <section><h2>Artwork</h2><p>Opere di artmarvin</p></section>
+      <section><h2>Coding Canvas</h2><p>Esercizi e didattica</p></section>
+    </div>
+    <footer class="site-footer inset">
+      <div class="process"><p>Come lavoro</p><p>Brief / Bozza / Correzioni / Consegna</p></div>
+      <p class="cta">Scrivimi per un progetto</p>
+    </footer>
+  </main>
+</div>
+<script>
+@@BANDE_JS@@
+</script>
+<script>
+@@APP_JS@@
+</script>
+</body>
+</html>

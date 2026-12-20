@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @@SCRIPT_HASHES@@; style-src @@STYLE_HASH@@; img-src data:; font-src data:; media-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<title>Giovanni Nuzzi · Prova locale</title>
+<style>
+@@FONT_FACES@@
+:root { font-family:system-ui,sans-serif; background:#f7f6f2; color:#222426; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace; }
+* { box-sizing:border-box; }
+body,h1,h2,h3,p,figure,ul,ol { margin:0; }
+[hidden] { display:none !important; }
+main { overflow-wrap:break-word; position:relative; z-index:1; }
+.page { display:none; min-height:100vh; padding-bottom:clamp(2rem,7vw,6rem); }
+main:not(.enhanced) > .page:target,
+main:not(.enhanced):not(:has(>.page:target, >.page :target)) > #giovanni,
+main:not(.enhanced) > .page:has(:target),
+main.enhanced > .is-current { display:block; }
+body:has(main:not(.enhanced) > .canvas:target, main:not(.enhanced) > .canvas:has(:target), .canvas.is-current) { background:#1b1b1b; }
+body:has(main:not(.enhanced) > .art:target, main:not(.enhanced) > .art:has(:target), .art.is-current) { background:#fff; }
+.wrap { max-width:76rem; margin-inline:auto; padding-inline:clamp(1.25rem,5vw,4.5rem); }
+.top { border-bottom:1px solid var(--line); }
+.top .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem 1.25rem; padding-block:.8rem; }
+.meta { font:600 .75rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.11em; text-transform:uppercase; }
+.brand { font-size:1.2rem; font-weight:700; }
+.lang { font-size:.8rem; color:var(--soft); }
+.areas { display:flex; flex-wrap:wrap; align-items:center; gap:0 1rem; border-bottom:1px solid var(--line); padding-block:.35rem; }
+.areas ul { list-style:none; display:flex; flex-wrap:wrap; gap:0 1rem; padding:0; align-items:center; }
+.areas ul :is(a,span) { min-height:44px; display:inline-flex; align-items:center; gap:.45rem; font-size:.925rem; }
+.areas small { border:1px solid var(--line); border-radius:999px; padding:.1rem .5rem; color:var(--soft); }
+a { color:inherit; text-underline-offset:.2em; }
+a:hover { text-decoration-thickness:2px; }
+button,input,summary { font:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:3px solid var(--focus,#1356ad); outline-offset:4px; }
+:is(h1,h2)[tabindex]:focus-visible { outline-offset:8px; }
+.hit,summary { display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
+.cta { min-height:48px; display:inline-flex; align-items:center; justify-content:center; text-align:center; gap:.65rem; padding:.55rem 1rem; border:1px solid currentColor; text-decoration:none; font-weight:700; }
+.cta:hover { text-decoration:underline; }
+p { line-height:1.55; }
+.block { padding-top:clamp(2rem,6vw,4.75rem); }
+.kicker { margin-bottom:.8rem; }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1.3rem; margin-top:1.5rem; }
+.prose { max-width:60ch; }
+.neutral { --line:#bbb8ae; --soft:#494a49; }
+.neutral .intro { max-width:42rem; padding-block:clamp(2rem,9vw,7.5rem); }
+.neutral h1 { font-size:clamp(2.4rem,9vw,5.25rem); line-height:1; letter-spacing:-.06em; margin-bottom:1.25rem; }
+.neutral .actions { border-top:1px solid var(--line); padding-top:1rem; }
+
+/* Coding Canvas: palette e marchio da brand-identity; logo_v2 (decisione 15/12). */
+.canvas { color-scheme:dark; background:#1b1b1b; color:#fafafa; font-family:Poppins,system-ui,sans-serif; --line:#4a4a4a; --soft:#bdbdbd; --focus:#00f4b8; --mint:#00f4b8; --surface:#262626; }
+.canvas :is(.meta,.cta,code,pre,.mono) { font-family:var(--mono); }
+.canvas .meta { font-weight:400; letter-spacing:.06em; }
+.canvas .brand { display:inline-flex; align-items:center; gap:.6rem; font:700 1.1rem/1 var(--mono); letter-spacing:-.01em; text-decoration:none; }
+.canvas .brand img { width:34px; height:34px; display:block; }
+.canvas .kicker,.canvas .accent { color:var(--mint); }
+.canvas h1 { font-weight:800; font-size:clamp(2.15rem,5.5vw,4.6rem); line-height:1.04; letter-spacing:-.04em; margin-bottom:1rem; }
+.canvas h2 { font-weight:600; font-size:clamp(1.55rem,3vw,2.4rem); line-height:1.15; letter-spacing:-.02em; }
+.canvas h3 { font-weight:600; font-size:clamp(1.15rem,2vw,1.45rem); line-height:1.25; }
+.canvas .primary { background:var(--mint); color:#050505; border-color:var(--mint); }
+.canvas .lead { color:var(--soft); }
+.canvas .topnav { display:flex; flex-wrap:wrap; gap:0 1.1rem; font:400 .85rem/1 var(--mono); }
+.canvas .topnav a { min-height:44px; display:inline-flex; align-items:center; text-decoration:none; }
+.canvas .topnav a:hover { color:var(--mint); text-decoration:underline; }
+.canvas .hero { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; gap:clamp(1.25rem,4vw,3rem); }
+.canvas .panel { background:var(--surface); border:1px solid var(--line); padding:clamp(1rem,3vw,1.7rem); }
+.canvas .panel figcaption { margin-top:.75rem; color:var(--soft); }
+.grid-plot { background-color:#101010; background-image:linear-gradient(#303030 1px,transparent 1px),linear-gradient(90deg,#303030 1px,transparent 1px); background-size:20px 20px; border:1px solid #525252; }
+svg.plate { display:block; width:100%; height:auto; }
+.symbols { position:absolute; width:0; height:0; overflow:hidden; }
+.canvas .sections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:clamp(1.4rem,4vw,3rem); }
+.canvas .sections p:not(.kicker) { margin-top:.6rem; color:var(--soft); }
+.canvas .back { border-bottom:1px solid var(--line); }
+.canvas .lab { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:1rem; margin-top:1.25rem; align-items:start; }
+.canvas input[type=range] { width:100%; min-height:44px; margin:.25rem 0; accent-color:var(--mint); }
+.canvas .readout { display:block; margin:.6rem 0; font:600 1.12rem/1.6 var(--mono); }
+.canvas output { color:var(--mint); }
+.video-head { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:.5rem 2rem; border-bottom:1px solid var(--line); padding-bottom:1rem; }
+.track { margin-top:clamp(1.75rem,4vw,3rem); }
+.track-head { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.2rem 1rem; align-items:baseline; margin-bottom:1rem; }
+.track-head .meta { grid-row:span 2; color:var(--mint); }
+.track-head p { color:var(--soft); max-width:62ch; }
+.cards { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5rem),1fr)); gap:1rem; }
+.cards a { display:block; text-decoration:none; height:100%; border:1px solid var(--line); background:var(--surface); }
+.cards a:hover { border-color:var(--mint); }
+.cards a:hover .card-title { text-decoration:underline; }
+.thumb { aspect-ratio:4/5; display:flex; flex-direction:column; justify-content:space-between; padding:.8rem; background-color:#101010; background-image:linear-gradient(#262626 1px,transparent 1px),linear-gradient(90deg,#262626 1px,transparent 1px); background-size:16px 16px; border-bottom:1px solid var(--line); }
+.thumb .n { font:700 2.4rem/1 var(--mono); color:var(--mint); letter-spacing:-.04em; }
+.thumb .n::before { content:'['; color:#5f5f5f; margin-right:.1em; }
+.thumb .n::after { content:']'; color:#5f5f5f; margin-left:.1em; }
+.thumb .t { font:700 1.05rem/1.2 var(--mono); }
+.thumb .d { font:400 .75rem/1 var(--mono); color:var(--soft); }
+.card-body { display:block; padding:.7rem .8rem .9rem; }
+.card-title { display:block; font-weight:600; line-height:1.3; }
+.card-meta { display:block; margin-top:.35rem; font:400 .75rem/1.4 var(--mono); color:var(--soft); }
+.series { list-style:none; padding:0; border-top:1px solid var(--line); }
+.series li { display:grid; grid-template-columns:3rem minmax(0,1fr) auto; gap:.25rem 1rem; padding:.7rem 0; border-bottom:1px solid var(--line); align-items:baseline; }
+.series .num,.series .dur { font:400 .8rem/1.4 var(--mono); color:var(--soft); }
+.series li:has(.ep-play:not([hidden])) { grid-template-columns:3rem minmax(0,1fr) auto auto; align-items:center; }
+.series .num { align-self:baseline; }
+.ep-link { display:inline-block; padding-block:.2rem; font-weight:500; text-decoration-color:#6b6b6b; }
+.ep-link:hover { color:var(--mint); text-decoration-color:currentColor; }
+.ep-play { min-height:44px; padding:.45rem .8rem; font-size:.82rem; white-space:nowrap; }
+.ep-play[aria-expanded=true] { background:transparent; color:var(--mint); border:1px solid var(--mint); }
+.player-frame.wide { grid-column:1 / -1; aspect-ratio:16/9; padding:0; margin:.4rem 0 .3rem; }
+.note-line { margin-top:.8rem; color:var(--soft); font-size:.9rem; }
+.lesson-grid { display:grid; grid-template-columns:minmax(0,21rem) minmax(0,1fr); gap:clamp(1.25rem,4vw,3.25rem); align-items:start; margin-top:1.25rem; }
+.player { position:sticky; top:1rem; }
+.player-frame { position:relative; aspect-ratio:9/16; width:100%; display:flex; flex-direction:column; justify-content:space-between; padding:1rem; border:1px solid var(--line); background-color:#101010; background-image:linear-gradient(#262626 1px,transparent 1px),linear-gradient(90deg,#262626 1px,transparent 1px); background-size:20px 20px; }
+.player-frame.loaded { padding:0; }
+.player-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.player-frame .t { font:700 clamp(1.4rem,3vw,1.9rem)/1.1 var(--mono); }
+.play { align-self:flex-start; background:var(--mint); color:#050505; border:0; min-height:48px; padding:.6rem 1rem; font:700 .95rem/1 var(--mono); }
+.player p { margin-top:.6rem; font-size:.8rem; color:var(--soft); }
+.post h2 { margin:1.6rem 0 .5rem; font-size:1.3rem; }
+.post h2:first-child { margin-top:0; }
+.post p + p { margin-top:.7rem; }
+.post ol { padding-left:1.3rem; }
+.post li { margin:.35rem 0; line-height:1.55; }
+.post code { font-size:.9em; color:var(--mint); }
+.fix { margin-top:1.4rem; border-left:3px solid var(--mint); padding:.2rem 0 .2rem 1rem; }
+.code-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1.6rem; flex-wrap:wrap; }
+.code-head h2 { margin:0; }
+.copy { min-height:44px; padding:.4rem .9rem; background:transparent; color:#fafafa; border:1px solid var(--line); font:400 .85rem/1 var(--mono); }
+.copy:hover { border-color:var(--mint); }
+pre.code { margin-top:.7rem; background:#101010; border:1px solid var(--line); padding:1rem; overflow:auto; max-height:34rem; font:400 .82rem/1.6 var(--mono); tab-size:2; }
+pre.code code { color:#fafafa; font-size:1em; }
+pre.code .c { color:#8c8c8c; }
+.code-note { margin-top:.5rem; font-size:.82rem; color:var(--soft); }
+.pager { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-top:2rem; border-top:1px solid var(--line); padding-top:.5rem; font-family:var(--mono); font-size:.9rem; }
+.pager a { display:inline-flex; align-items:center; min-height:44px; }
+
+/* Art Marvin: identità del profilo @artmarvin (logo viola-magenta), Poppins, sfondo generativo. */
+.art { color-scheme:light; background:transparent; color:#111018; font-family:Poppins,system-ui,sans-serif; --line:#e2dff0; --soft:#5d5a70; --focus:#6963dd; --g1:#6963dd; --g2:#e74169; }
+.art .meta { font:600 .78rem/1.5 Poppins,system-ui,sans-serif; letter-spacing:.08em; }
+.art .top { border-bottom:0; }
+.art .top .wrap { padding-block:1rem .6rem; }
+.am-brand { display:inline-flex; align-items:center; gap:.7rem; text-decoration:none; font-weight:700; font-size:1.25rem; letter-spacing:-.02em; }
+.am-brand img { width:44px; height:44px; border-radius:50%; display:block; }
+.am-nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 .2rem; font-weight:500; font-size:.95rem; }
+.am-nav a,.am-nav button { min-height:44px; display:inline-flex; align-items:center; padding-inline:.35rem; text-decoration:none; }
+.am-nav a:hover { text-decoration:underline; text-decoration-color:var(--g2); }
+.am-nav .sep { color:#7d7994; }
+.bg-toggle { border:1px solid var(--line); background:#fff; color:inherit; border-radius:999px; font-size:.8rem; margin-left:.4rem; padding-inline:.8rem !important; }
+.bg-toggle[aria-pressed=true]::before { content:''; width:.55rem; height:.55rem; border-radius:50%; margin-right:.45rem; background:linear-gradient(135deg,var(--g1),var(--g2)); }
+.art .areas { border-color:var(--line); }
+.art .intro { padding-block:clamp(1.6rem,5vw,4rem) clamp(1rem,3vw,2rem); }
+.art h1 { font-weight:700; font-size:clamp(2.6rem,8vw,6.6rem); line-height:.95; letter-spacing:-.055em; margin-bottom:.9rem; }
+.art h1 .grad { background:linear-gradient(90deg,var(--g1),var(--g2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.art h2 { font-weight:700; font-size:clamp(1.5rem,3vw,2.4rem); letter-spacing:-.03em; line-height:1.1; }
+.art .intro p:not(.meta) { color:var(--soft); max-width:46ch; font-size:1.05rem; }
+.reels { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr)); gap:clamp(.5rem,1.2vw,1rem); }
+.reels a { display:block; text-decoration:none; }
+.reel-frame { position:relative; aspect-ratio:3/4; overflow:hidden; background:#0b0a10; }
+.reel-frame video,.reel-frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.reel-frame::after { content:''; position:absolute; inset:0; box-shadow:inset 0 0 0 0 var(--g2); transition:box-shadow .15s; }
+.reels a:hover .reel-frame::after,.reels a:focus-visible .reel-frame::after { box-shadow:inset 0 0 0 4px var(--g2); }
+.reel-cap { display:flex; justify-content:space-between; gap:.5rem; padding:.55rem .1rem .2rem; font-size:.9rem; }
+.reel-cap b { font-weight:600; }
+.reel-cap span { color:var(--soft); font-size:.8rem; white-space:nowrap; }
+.index-list { list-style:none; padding:0; margin-top:clamp(1.5rem,4vw,2.5rem); border-top:1px solid #111018; font-size:.92rem; }
+.index-list li { display:grid; grid-template-columns:4.5rem minmax(0,1fr) minmax(0,1.2fr); gap:0 1rem; align-items:center; border-bottom:1px solid var(--line); }
+.index-list a { display:inline-flex; align-items:center; min-height:44px; }
+.index-list span { color:var(--soft); }
+.am-section { margin-top:clamp(2.5rem,6vw,4.5rem); }
+.am-section > h2 { margin-bottom:1rem; }
+.sandbox-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; align-items:center; padding:clamp(1rem,3vw,1.6rem); border:1px solid var(--line); background:rgba(255,255,255,.86); }
+.sandbox-card p:not(.meta) { color:var(--soft); margin-top:.3rem; }
+.about { display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(1rem,3vw,2rem); align-items:start; padding:clamp(1rem,3vw,1.6rem); border:1px solid var(--line); background:rgba(255,255,255,.86); }
+.about img { width:clamp(5rem,12vw,8rem); height:auto; border-radius:50%; }
+.about p + p { margin-top:.6rem; }
+.art .cta { border:0; color:#fff; background:linear-gradient(90deg,var(--g1),var(--g2)); }
+.art .back { font-weight:600; text-decoration:none; }
+.art .back:hover { text-decoration:underline; }
+.art .detail-head { padding-top:clamp(1rem,3vw,2rem); padding-bottom:1.1rem; }
+.art .detail-head h1 { font-size:clamp(2.4rem,7vw,5.4rem); }
+.art .detail-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(1.25rem,4vw,3rem); align-items:start; }
+.opera-video { display:block; width:100%; height:auto; max-height:82vh; background:#0b0a10; object-fit:contain; }
+.facts { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.35rem 1rem; margin:.8rem 0 1.2rem; font-size:.95rem; }
+.facts dt { color:var(--soft); }
+.facts dd { margin:0; }
+.art .badge { display:inline-block; padding:.25rem .6rem; border:1px solid var(--line); border-radius:999px; }
+.demo-stage { position:relative; }
+.demo-stage svg { background:#15121f; }
+#controllo-demo:not([hidden]) { touch-action:pan-y; }
+.demo-stage:has(#controllo-demo:not([hidden])) #disco-demo { transition:cx .24s ease; }
+.point-controls button { touch-action:pan-y; position:absolute; top:50%; transform:translate(-50%,-50%); border:1px solid #f4e5ff; background:#2a2140; color:#fff; min-width:44px; min-height:44px; border-radius:50%; --focus:#ffd2e0; }
+#punto-sinistro { left:25%; } #punto-centro { left:50%; } #punto-destro { left:75%; }
+.point-controls button[aria-pressed=true] { background:#fff; color:#2a2140; }
+#stato-demo { min-width:min(100%,15.5rem); margin-top:1rem; }
+#avviso-demo { border-left:3px solid var(--g1); padding-left:.75rem; margin-top:1rem; }
+.art details { border-top:1px solid var(--line); margin-top:1.5rem; padding-bottom:1rem; }
+summary { cursor:pointer; text-decoration:underline; text-underline-offset:.2em; }
+summary::before { content:'+'; text-decoration:none; margin-right:.4rem; }
+details[open] summary::before { content:'−'; }
+.return-foot { border-top:1px solid var(--line); margin-top:2rem; padding-top:.7rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem; }
+#am-bg { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; display:none; }
+body:has(.art.is-current) #am-bg { display:block; }
+@media (max-width:680px) {
+  .canvas .hero,.canvas .sections,.canvas .lab,.art .detail-grid,.lesson-grid,.sandbox-card { grid-template-columns:minmax(0,1fr); }
+  .player { position:static; }
+  .player-frame { width:min(100%,19rem); margin-inline:auto; }
+  .areas { gap:0 .7rem; }
+  .areas ul { gap:0 .75rem; }
+  .index-list li { grid-template-columns:3.5rem minmax(0,1fr); }
+  .index-list li span:last-child { grid-column:2; }
+  .series li, .series li:has(.ep-play:not([hidden])) { grid-template-columns:2.2rem minmax(0,1fr); }
+  .series :is(.dur,.ep-play) { grid-column:2; }
+  .series .ep-play { justify-self:start; }
+  .series .player-frame.wide { grid-column:1 / -1; width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { .demo-stage:has(#controllo-demo:not([hidden])) #disco-demo { transition:none; } .reel-frame::after { transition:none; } }
+</style>
+</head>
+<body>
+<canvas id="am-bg" aria-hidden="true"></canvas>
+<svg class="symbols" aria-hidden="true">
+  <symbol id="freccia-su" viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<main>
+  <section class="page neutral" id="giovanni" aria-labelledby="h-giovanni">
+    <header class="top"><div class="wrap"><span class="brand">Giovanni Nuzzi</span><span class="lang">IT · Solo in italiano / Italian only</span></div></header>
+    <div class="wrap">
+      <nav class="areas" aria-label="Aree"><span class="meta">Aree</span><ul><li><span aria-current="page">Giovanni Nuzzi <small>Area corrente</small></span></li><li><a href="#galleria">Art Marvin</a></li><li><a href="#coding">Coding Canvas</a></li></ul></nav>
+      <div class="intro">
+        <p class="meta kicker">Prototipo locale · raccordo</p>
+        <h1 id="h-giovanni" tabindex="-1">Giovanni Nuzzi</h1>
+        <p>Questa pagina collega le due prove. Per i lavori e lo sviluppo web, apri il <a href="../home-a-prototipo-locale/index.html">portfolio di Giovanni Nuzzi</a>.</p>
+        <div class="actions"><a class="hit" href="#galleria">Esplora Art Marvin →</a><a class="hit" href="#coding">Apri Coding Canvas →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page canvas" id="coding" aria-labelledby="h-coding">
+    @@CC_HEADER@@
+    <div class="wrap">
+      <nav class="areas" aria-label="Aree"><span class="meta">Aree</span><ul><li><a id="coding-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a></li><li><a id="coding-art" href="#galleria">Art Marvin</a></li><li><span aria-current="page">Coding Canvas <small>Area corrente</small></span></li></ul></nav>
+      <div class="hero block">
+        <div>
+          <p class="meta kicker">Creative coding in italiano · p5.js</p>
+          <h1 id="h-coding" tabindex="-1">Guarda cosa cambia, poi prova tu.</h1>
+          <p class="lead prose">Video brevi sugli algoritmi, una lezione scritta sotto ogni video e il codice da copiare. Per cominciare da zero c’è la prova del raggio.</p>
+          <div class="actions"><a class="cta primary" id="vai-video" href="#video">Guarda i video <span aria-hidden="true">→</span></a><a class="hit" id="inizia-raggio" href="#raggio">Inizia qui: prova del raggio</a></div>
+        </div>
+        <figure class="panel">
+          <svg class="plate grid-plot" viewBox="0 0 420 230" role="img" aria-label="Tre cerchi con raggi crescenti, da 18 a 60 unità">
+            <path d="M0 115h420" stroke="#747474" stroke-dasharray="3 6"/>
+            <g fill="#00f4b8" fill-opacity=".16" stroke="#00f4b8" stroke-width="2"><circle cx="64" cy="115" r="18"/><circle cx="186" cy="115" r="36"/><circle cx="328" cy="115" r="60"/></g>
+            <g font-family="monospace" font-size="13" text-anchor="middle" fill="#fafafa"><text x="64" y="205">r 18</text><text x="186" y="205">r 36</text><text x="328" y="205">r 60</text></g>
+          </svg>
+          <figcaption class="meta">Fig. 01 · Diagramma di prova, non uno sketch</figcaption>
+        </figure>
+      </div>
+
+      <section class="block" aria-labelledby="h-video">
+        <div class="video-head">
+          <div><p class="meta kicker">Video</p><h2 id="video" tabindex="-1">Video organizzati per percorso</h2></div>
+          <a class="hit accent mono" href="https://www.youtube.com/@Coding-Canvas" rel="noopener">youtube.com/@Coding-Canvas <svg width="14" height="14" aria-hidden="true"><use href="#freccia-su"/></svg></a>
+        </div>
+        <div class="track" id="percorso-cose">
+          <div class="track-head"><span class="meta">Percorso 01</span><h3>Cos’è? · un algoritmo in un minuto</h3><p>I 16 short divulgativi pubblicati, in ordine di uscita. Sotto ogni video trovi la lezione scritta, le correzioni e uno sketch p5.js da copiare.</p></div>
+          <ol class="cards">
+@@CC_CARDS@@
+          </ol>
+        </div>
+        <div class="track" id="percorso-basics">
+          <div class="track-head"><span class="meta">Percorso 02</span><h3>Coding Basics · p5.js da zero</h3><p>La serie lunga del canale, dalla prima puntata. Le lezioni scritte sotto questi video sono ancora da preparare.</p></div>
+          <ol class="series">
+@@CC_SERIES@@
+          </ol>
+          <p class="note-line">Il titolo apre la puntata su YouTube. «Guarda qui» carica il video in questa pagina solo dopo il clic: premendolo, Google riceve dati sulla tua visita.</p>
+        </div>
+      </section>
+
+      <div class="sections">
+        <article class="panel"><p class="meta kicker">Percorso guidato</p><h2>Prova a cambiare il raggio</h2><p>Osserva il cerchio, modifica un numero, confronta il risultato.</p><a class="hit accent" id="apri-raggio" href="#raggio">Apri la prova del raggio</a></article>
+        <article class="panel"><p class="meta kicker">Scelta libera</p><h2>Esercizi autonomi</h2><p>Il catalogo non è ancora assegnato.</p><a class="hit accent" href="#esercizi">Che cosa è disponibile</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page canvas" id="raggio" aria-labelledby="h-raggio" data-title="Prova del raggio · Coding Canvas">
+    @@CC_HEADER@@
+    <div class="wrap">
+      <div class="back"><a class="hit" href="#coding">← Coding Canvas</a></div>
+      <div class="block">
+        <p class="meta kicker">Percorso guidato · Prova, non lezione ufficiale</p>
+        <h1 id="h-raggio" tabindex="-1">Prova a cambiare il raggio</h1>
+        <p class="lead prose">Parti da 40. Prova a dimezzare il raggio, poi a raddoppiarlo. Che cosa succede al diametro?</p>
+        <div class="lab">
+          <div class="panel">
+            <div id="lab-comandi" hidden>
+              <label for="valore-raggio">Raggio (in unità del disegno)</label>
+              <input type="range" id="valore-raggio" min="10" max="100" step="2" value="40">
+              <p>Usa ← e → con il cursore a fuoco, oppure tocca la scala.</p>
+              <span class="readout"><code>r = <output id="numero-raggio" for="valore-raggio" aria-live="off">40</output><br>diametro = <output id="numero-diametro" for="valore-raggio" aria-live="off">80</output></code></span>
+              <button class="cta" type="button" id="azzera-raggio">Ripristina 40</button>
+            </div>
+            <p id="lab-avviso">In vista statica: raggio 40, diametro 80. Per variare il valore serve JavaScript.</p>
+          </div>
+          <figure class="panel">
+            <svg class="plate grid-plot" viewBox="0 0 360 240" role="img" aria-label="Cerchio con raggio evidenziato dal centro al bordo">
+              <circle id="cerchio-raggio" cx="180" cy="120" r="40" fill="#00f4b8" fill-opacity=".2" stroke="#00f4b8" stroke-width="2"/>
+              <path d="M30 120h300M180 10v220" stroke="#898989" stroke-dasharray="3 6"/>
+              <line id="linea-raggio" x1="180" y1="120" x2="220" y2="120" stroke="#fafafa" stroke-width="2"/><circle cx="180" cy="120" r="3" fill="#fafafa"/>
+            </svg>
+            <figcaption class="meta">Fig. 02 · Il segmento bianco è il raggio</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="page canvas" id="esercizi" aria-labelledby="h-esercizi" data-title="Esercizi · Coding Canvas">
+    @@CC_HEADER@@
+    <div class="wrap">
+      <div class="back"><a class="hit" href="#coding">← Coding Canvas</a></div>
+      <div class="block"><p class="meta kicker">Scelta libera</p><h1 id="h-esercizi" tabindex="-1">Esercizi autonomi</h1><p class="prose">Il catalogo autonomo non è ancora assegnato. Intanto ogni lezione video chiude con un «Prova tu», e c’è la prova guidata del raggio.</p><div class="actions"><a class="hit accent" href="#raggio">Vai alla prova guidata →</a><a class="hit accent" href="#video">Vai ai video →</a></div></div>
+    </div>
+  </section>
+@@CC_LESSONS@@
+
+  <section class="page art" id="galleria" lang="en" aria-labelledby="h-galleria" data-title="artmarvin · works">
+    @@AM_HEADER@@
+    <div class="wrap">
+      <nav class="areas" aria-label="Aree" lang="it"><span class="meta">Aree</span><ul><li><a id="art-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a></li><li><span aria-current="page">Art Marvin <small>Area corrente</small></span></li><li><a id="art-coding" href="#coding">Coding Canvas</a></li></ul></nav>
+      <div class="intro"><p class="meta kicker">Coder, designer and digital artist</p><h1 id="h-galleria" tabindex="-1">gener<span class="grad">ative</span><br>works</h1><p>Generative art, creative coding, 3D renders and audio/video performance. Short loops, published as reels on Instagram.</p></div>
+      <h2 class="meta" id="works" tabindex="-1">works · 2025</h2>
+      <ul class="reels">
+@@AM_REELS@@
+      </ul>
+      <ol class="index-list" aria-label="Index of works">
+@@AM_INDEX@@
+      </ol>
+      <section class="am-section" aria-labelledby="sandbox">
+        <h2 id="sandbox" tabindex="-1">sandbox</h2>
+        <div class="sandbox-card">
+          <div><p class="meta">Interaction test · not an artwork</p><h3 id="demo-invito">Soglia di luce</h3><p>A small navigation and interaction prototype, kept outside the catalogue.</p></div>
+          <a class="cta" id="titolo-demo" href="#demo">Open the sandbox <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <section class="am-section" aria-labelledby="about">
+        <h2 id="about" tabindex="-1">about</h2>
+        <div class="about">
+          <img src="@@LOGO_AM_BIG@@" width="240" height="240" alt="Artificial Marvin logo: a white robot face on a violet to magenta gradient">
+          <div><p><strong>Artificial Marvin</strong> is the generative art name of Giovanni Nuzzi: TouchDesigner, Blender geometry nodes, p5.js and live coding.</p><p><a href="https://www.instagram.com/artmarvin/" rel="noopener">instagram.com/artmarvin</a> · <a href="https://www.youtube.com/@artificialmarvin" rel="noopener">youtube.com/@artificialmarvin</a></p></div>
+        </div>
+      </section>
+    </div>
+  </section>
+@@AM_PAGES@@
+  <section class="page art" id="demo" lang="en" aria-labelledby="h-demo" data-title="Soglia di luce · artmarvin sandbox">
+    @@AM_HEADER@@
+    <div class="wrap">
+      <a class="hit back" href="#galleria">← all works</a>
+      <div class="detail-head"><p class="meta kicker badge">Sandbox · not in the catalogue</p><h1 id="h-demo" tabindex="-1">Soglia di luce</h1></div>
+      <div class="detail-grid">
+        <figure>
+          <div class="demo-stage">
+            <svg class="plate" viewBox="0 0 480 320" role="img" aria-label="Placeholder: a light disc on a dark ground with concentric rings and a horizontal line">
+              <path d="M28 160h424M240 30v260" stroke="#4b4366" stroke-dasharray="2 5"/>
+              <g fill="none" stroke="#5d5280"><circle cx="240" cy="160" r="128"/><circle cx="240" cy="160" r="94"/><circle cx="240" cy="160" r="60"/></g>
+              <circle id="disco-demo" cx="240" cy="160" r="37" fill="#f3c4d6"/>
+            </svg>
+            <div class="point-controls" id="controllo-demo" role="group" aria-label="Disc positions" hidden>
+              <button type="button" id="punto-sinistro" data-x="120" aria-label="Left position" aria-pressed="false">1</button>
+              <button type="button" id="punto-centro" data-x="240" aria-label="Centre position" aria-pressed="true">2</button>
+              <button type="button" id="punto-destro" data-x="360" aria-label="Right position" aria-pressed="false">3</button>
+            </div>
+          </div>
+          <figcaption>Geometric placeholder · no original embedded</figcaption>
+        </figure>
+        <div>
+          <p id="etichetta-demo" class="meta" role="status">01 / Static view</p>
+          <h2 id="titolo-stato">Preview</h2>
+          <p id="istruzione-demo">The preview is visible without starting anything. Turn on the interaction to move the disc to a point.</p>
+          <button type="button" id="stato-demo" class="cta" hidden>Turn on interaction</button>
+          <p id="avviso-demo" tabindex="-1">Interaction not available. The static preview stays visible.</p>
+          <details><summary>Info</summary><p>Technical demo outside the catalogue. Not a work by Marvin.</p></details>
+        </div>
+      </div>
+      <div class="return-foot"><a class="hit back" href="#galleria">← all works</a></div>
+    </div>
+  </section>
+</main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const main = document.querySelector('main');
+const pages = new Set([...document.querySelectorAll('main > .page')].map(page => page.id));
+const titles = {giovanni:'Giovanni Nuzzi · Raccordo locale',coding:'Coding Canvas'};
+// Una destinazione può essere una pagina o un'ancora dentro una pagina (#video, #about).
+function resolve(id) {
+  if (pages.has(id)) return {page:id, target:null};
+  const el = id && get(id);
+  const page = el?.closest('main > .page');
+  return page ? {page:page.id, target:id} : null;
+}
+const locationRoute = () => resolve(decodeURIComponent(location.hash.slice(1))) || {page:'giovanni', target:null};
+let shown = locationRoute().page;
+let returning = false;
+history.scrollRestoration = 'manual';
+let resetDemo = () => {};
+let onShow = () => {};
+function restoreOrigin() {
+  const saved = history.state?.origin;
+  const origin = saved && get(saved.id);
+  if (!origin || !get(shown).contains(origin) || !Number.isFinite(saved.y)) return false;
+  origin.focus({preventScroll:true});
+  window.scrollTo(0, saved.y);
+  const r = origin.getBoundingClientRect();
+  if (r.bottom < 0 || r.top >= innerHeight) origin.scrollIntoView({block:'center'});
+  return true;
+}
+function routeChange(moveFocus = true) {
+  const next = locationRoute();
+  const previous = shown;
+  if (shown === 'demo' && next.page !== 'demo') resetDemo();
+  shown = next.page;
+  returning = false;
+  for (const id of pages) get(id).classList.toggle('is-current', id === next.page);
+  main.classList.add('enhanced');
+  const page = get(next.page);
+  document.title = titles[next.page] || page.dataset.title || document.title;
+  onShow(next.page, previous);
+  if (moveFocus && restoreOrigin()) return;
+  if (next.target) {
+    const target = get(next.target);
+    if (moveFocus) target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+    return;
+  }
+  if (moveFocus) get(`h-${next.page}`).focus({preventScroll:true});
+  window.scrollTo(0, 0);
+}
+function rememberOrigin(link) {
+  const origin = link.id ? {id:link.id,y:window.scrollY} : null;
+  history.replaceState({...history.state,origin}, '');
+}
+function returnToOrigin(event) {
+  event.preventDefault();
+  if (!returning) { returning = true; history.back(); }
+}
+window.addEventListener('popstate', () => routeChange());
+window.addEventListener('pageshow', event => {
+  returning = false;
+  if (event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') restoreOrigin();
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.defaultPrevented || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const hash = link.getAttribute('href');
+  if (link.matches('a[href="../home-a-prototipo-locale/index.html"]')) {
+    const navApi = window.navigation;
+    const prior = navApi?.entries()[navApi.currentEntry?.index - 1];
+    // La Home può essere stata lasciata da una sua ancora, ad esempio #lavori.
+    if (prior?.url?.split('#')[0] === link.href && prior.getState()?.areaTarget === location.href) {
+      returnToOrigin(event);
+      return;
+    }
+    try {
+      rememberOrigin(link);
+      navApi?.updateCurrentEntry({state:{areaTarget:link.href}});
+    } catch { /* Il link reale funziona comunque. */ }
+    return;
+  }
+  if (!hash?.startsWith('#')) return;
+  const route = resolve(hash.slice(1));
+  if (!route) return;
+  // Il link di ritorno torna alla voce di partenza se viene proprio da lì.
+  if (history.state?.backTo === route.page && route.page !== shown) { returnToOrigin(event); return; }
+  if (location.hash !== hash) {
+    try {
+      rememberOrigin(link);
+      history.pushState({backTo:shown}, '', hash);
+    } catch { return; }
+  }
+  event.preventDefault();
+  routeChange();
+});
+
+/* Comandi che esistono solo con JavaScript: senza, restano link e testo. */
+for (const el of document.querySelectorAll('button[data-yt], button[data-copia], .bg-toggle')) el.hidden = false;
+/* Video YouTube: anteprima locale, il lettore entra solo dopo il clic. */
+/* Le puntate del Percorso 02 hanno il lettore sotto la riga (data-frame): il pulsante lo apre e lo chiude. */
+function closeEpisode(frame) {
+  frame.querySelector('iframe')?.remove();
+  frame.classList.remove('loaded');
+  frame.hidden = true;
+  const button = document.querySelector(`button[data-frame="${frame.id}"]`);
+  button.setAttribute('aria-expanded', 'false');
+  button.textContent = '▶ Guarda qui';
+}
+function resetPlayers(pageId) {
+  for (const frame of get(pageId)?.querySelectorAll('.player-frame.loaded') || []) {
+    if (frame.classList.contains('wide')) { closeEpisode(frame); continue; }
+    frame.querySelector('iframe')?.remove();
+    frame.classList.remove('loaded');
+    for (const el of frame.children) el.hidden = false;
+  }
+}
+for (const button of document.querySelectorAll('button[data-yt]')) {
+  button.addEventListener('click', () => {
+    const own = button.dataset.frame ? get(button.dataset.frame) : null;
+    if (own && !own.hidden) { closeEpisode(own); return; }
+    // Chiudere un lettore più in alto accorcia la pagina: compenso lo scroll perché il pulsante premuto resti fermo.
+    const top = button.getBoundingClientRect().top;
+    for (const open of document.querySelectorAll('.player-frame.wide.loaded')) closeEpisode(open);
+    const shift = button.getBoundingClientRect().top - top;
+    if (shift) window.scrollBy(0, shift);
+    const frame = own || button.closest('.player-frame');
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.yt}?autoplay=1&rel=0`;
+    iframe.title = button.dataset.titolo;
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    if (own) {
+      own.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      button.textContent = '■ Chiudi il video';
+    } else for (const el of frame.children) el.hidden = true;
+    frame.classList.add('loaded');
+    frame.append(iframe);
+    iframe.focus();
+  });
+}
+for (const button of document.querySelectorAll('button[data-copia]')) {
+  button.addEventListener('click', async () => {
+    const code = get(button.dataset.copia);
+    const status = get(button.dataset.stato);
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = 'Codice copiato.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      status.textContent = 'Codice selezionato: copialo con Cmd+C o Ctrl+C.';
+    }
+  });
+}
+
+/* Art Marvin: anteprima al passaggio e sfondo generativo, entrambi spenti con movimento ridotto. */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+for (const link of document.querySelectorAll('.reels a')) {
+  const video = link.querySelector('video');
+  link.addEventListener('pointerenter', () => { if (finePointer.matches && !reduced.matches) video.play().catch(() => {}); });
+  link.addEventListener('pointerleave', () => video.pause());
+}
+const bg = get('am-bg');
+const ctx = bg.getContext('2d');
+let bgOn = true, bgFrame = 0, pointerX = .5;
+function bgSize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  bg.width = Math.round(innerWidth * dpr);
+  bg.height = Math.round(innerHeight * dpr);
+}
+function bgDraw(t) {
+  const w = bg.width, h = bg.height, rows = 56, rh = h / rows;
+  ctx.clearRect(0, 0, w, h);
+  const grad = ctx.createLinearGradient(0, 0, w, 0);
+  grad.addColorStop(0, 'rgba(105,99,221,.16)');
+  grad.addColorStop(1, 'rgba(231,65,105,.16)');
+  ctx.fillStyle = grad;
+  for (let r = 0; r < rows; r++) {
+    const s = Math.sin(r * 12.9898) * 43758.5453, n = s - Math.floor(s);
+    const drift = (Math.sin(t * .00035 + r * .7) + Math.sin(t * .00013 + r * 1.9)) * .22 * w * (.35 + pointerX);
+    const len = w * (.06 + .3 * n);
+    const x = (((r * 97.3 + drift) % w) + w) % w;
+    const y = r * rh;
+    ctx.fillRect(x, y + rh * .4, len, Math.max(1, rh * .18));
+    ctx.fillRect(x - w, y + rh * .4, len, Math.max(1, rh * .18));
+    if (n > .88) ctx.fillRect((x + w * .37) % w, y, len * .35, rh * .9);
+  }
+}
+function bgLoop(t) {
+  bgDraw(t);
+  bgFrame = requestAnimationFrame(bgLoop);
+}
+function bgUpdate() {
+  cancelAnimationFrame(bgFrame);
+  bgFrame = 0;
+  const art = get(shown)?.classList.contains('art');
+  if (!art || !bgOn || document.hidden) { ctx.clearRect(0, 0, bg.width, bg.height); return; }
+  if (reduced.matches) bgDraw(0);
+  else bgFrame = requestAnimationFrame(bgLoop);
+}
+for (const button of document.querySelectorAll('.bg-toggle')) {
+  button.addEventListener('click', () => {
+    bgOn = !bgOn;
+    for (const b of document.querySelectorAll('.bg-toggle')) b.setAttribute('aria-pressed', String(bgOn));
+    bgUpdate();
+  });
+}
+addEventListener('pointermove', event => { pointerX = event.clientX / innerWidth; }, {passive:true});
+addEventListener('resize', () => { bgSize(); bgUpdate(); });
+document.addEventListener('visibilitychange', bgUpdate);
+reduced.addEventListener?.('change', bgUpdate);
+bgSize();
+onShow = (page, previous) => {
+  if (previous && previous !== page) {
+    resetPlayers(previous);
+    for (const v of get(previous).querySelectorAll('video')) v.pause();
+  }
+  bgUpdate();
+};
+routeChange(false);
+
+const radius = get('valore-raggio');
+function drawRadius() {
+  const r = radius.valueAsNumber;
+  get('numero-raggio').value = r;
+  get('numero-diametro').value = r * 2;
+  get('cerchio-raggio').setAttribute('r', r);
+  get('linea-raggio').setAttribute('x2', 180 + r);
+}
+radius.addEventListener('input', drawRadius);
+get('azzera-raggio').addEventListener('click', () => { radius.value = 40; drawRadius(); radius.focus(); });
+drawRadius();
+get('lab-avviso').hidden = true;
+get('lab-comandi').hidden = false;
+
+const demo = get('demo');
+const toggle = get('stato-demo');
+const disk = get('disco-demo');
+const controls = get('controllo-demo');
+const points = [...controls.querySelectorAll('button')];
+let active = false;
+function choose(point) {
+  disk.cx.baseVal.value = Number(point.dataset.x);
+  for (const p of points) p.setAttribute('aria-pressed', String(p === point));
+}
+function demoView(on) {
+  active = on;
+  controls.hidden = !on;
+  toggle.textContent = on ? 'Back to preview' : 'Turn on interaction';
+  get('etichetta-demo').textContent = on ? '02 / Interaction on' : '01 / Static view';
+  get('titolo-stato').textContent = on ? 'Disc active' : 'Preview';
+  get('istruzione-demo').textContent = on ? 'Pick a point to move the disc. With the keyboard, use the arrow keys on the points. Esc goes back to the preview.' : 'The preview is visible without starting anything. Turn on the interaction to move the disc to a point.';
+  if (!on) {
+    disk.setAttribute('cx', '240');
+    for (const p of points) p.setAttribute('aria-pressed', String(p === points[1]));
+  }
+}
+function unavailable() {
+  const hadFocus = toggle === document.activeElement || controls.contains(document.activeElement);
+  demoView(false);
+  toggle.hidden = true;
+  const notice = get('avviso-demo');
+  notice.hidden = false;
+  get('istruzione-demo').textContent = 'You can keep looking at the composition without turning anything on.';
+  if (hadFocus) notice.focus();
+}
+function leaveDemo() { demoView(false); toggle.focus({preventScroll:true}); toggle.scrollIntoView({block:'nearest'}); }
+resetDemo = () => { if (!toggle.hidden) demoView(false); };
+if (disk.cx?.baseVal && points.length === 3) {
+  toggle.addEventListener('click', () => {
+    if (active) { leaveDemo(); return; }
+    try { choose(points[1]); demoView(true); points[1].focus(); }
+    catch { unavailable(); }
+  });
+  for (const point of points) point.addEventListener('click', () => { if (active) try { choose(point); } catch { unavailable(); } });
+  demo.addEventListener('keydown', event => {
+    if (!active || event.defaultPrevented) return;
+    if (event.key === 'Escape') { event.preventDefault(); leaveDemo(); return; }
+    const index = points.indexOf(event.target);
+    if (index < 0 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const point = points[Math.min(2, Math.max(0, index + (event.key === 'ArrowRight' ? 1 : -1)))];
+    try { choose(point); point.focus(); } catch { unavailable(); }
+  });
+  toggle.hidden = false;
+  get('avviso-demo').hidden = true;
+} else unavailable();
+</script>
+</body>
+</html>
