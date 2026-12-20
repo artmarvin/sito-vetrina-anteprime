@@ -1707,7 +1707,13 @@ function draw() {
     <div class="wrap">
 
       <div class="intro"><h1 id="h-galleria" tabindex="-1">Generative works</h1><p>Generative art, creative coding, 3D renders and live visuals.</p></div>
-<span id="sandbox"></span><span id="demo"></span><h2 id="works" tabindex="-1">Works</h2><ul class="reels"><li><a id="reel-autism" href="#opera-autism"><span class="reel-frame"><img src="opere/artmarvin-instagram/2025-06-23-autism-dlqd5khtugr/meta-thumb-00-DLQD5KHtugR.jpg" alt="" loading="lazy"></span><span class="reel-cap"><b>Autism</b><span>TouchDesigner, Blender, Geometry Nodes</span></span></a></li>
+<span id="sandbox"></span><span id="demo"></span><h2 id="works" tabindex="-1">Works</h2><ul class="reels">
+<li><a id="reel-mastodon-beetle" href="#opera-mastodon-beetle"><span class="reel-frame"><img src="opere/mastodon/beetle.webp" alt="" width="1440" height="1440" loading="lazy"></span><span class="reel-cap"><b>Beetle</b><span>2021 · Processing</span></span></a></li>
+<li><a id="reel-mastodon-dancer" href="#opera-mastodon-dancer"><span class="reel-frame"><img src="opere/mastodon/dancer.webp" alt="" width="1440" height="1440" loading="lazy"></span><span class="reel-cap"><b>Dancer</b><span>2021 · Processing</span></span></a></li>
+<li><a id="reel-mastodon-dragonfly" href="#opera-mastodon-dragonfly"><span class="reel-frame"><img src="opere/mastodon/dragonfly.webp" alt="" width="1440" height="1440" loading="lazy"></span><span class="reel-cap"><b>Dragonfly</b><span>2021 · Processing</span></span></a></li>
+<li><a id="reel-mastodon-bull" href="#opera-mastodon-bull"><span class="reel-frame"><img src="opere/mastodon/bull.webp" alt="" width="1440" height="1440" loading="lazy"></span><span class="reel-cap"><b>Bull</b><span>2021 · Processing</span></span></a></li>
+<li><a id="reel-mastodon-runner" href="#opera-mastodon-runner"><span class="reel-frame"><img src="opere/mastodon/runner.webp" alt="" width="1440" height="1440" loading="lazy"></span><span class="reel-cap"><b>Runner</b><span>2021 · Processing</span></span></a></li>
+<li><a id="reel-autism" href="#opera-autism"><span class="reel-frame"><img src="opere/artmarvin-instagram/2025-06-23-autism-dlqd5khtugr/meta-thumb-00-DLQD5KHtugR.jpg" alt="" loading="lazy"></span><span class="reel-cap"><b>Autism</b><span>TouchDesigner, Blender, Geometry Nodes</span></span></a></li>
 <li><a id="reel-crawling-stones" href="#opera-crawling-stones"><span class="reel-frame"><img src="opere/artmarvin-instagram/2025-06-21-crawling-stones/meta-thumb-00-DLKyUimt20s.jpg" alt="" loading="lazy"></span><span class="reel-cap"><b>crawling stones</b><span>Blender, Geometry Nodes</span></span></a></li>
 <li><a id="reel-eyeception-05" href="#opera-eyeception-05"><span class="reel-frame"><img src="opere/artmarvin-instagram/2025-06-17-eyeception-05/meta-thumb-00-DLAm0SzNwFB.jpg" alt="" loading="lazy"></span><span class="reel-cap"><b>Eyeception 05</b></span></a></li>
 <li><a id="reel-audio-and-video-performance-with-strudel-and-hy5live" href="#opera-audio-and-video-performance-with-strudel-and-hy5live"><span class="reel-frame"><img src="opere/artmarvin-instagram/2025-06-13-audio-and-video-performance-with-strudel-and-hy5live-dk2czditvdo/meta-thumb-00-DK2czditVDO.jpg" alt="" loading="lazy"></span><span class="reel-cap"><b>Audio and Video Performance with Strudel and Hy5live</b><span>p5.js, Hydra, hy5live, Strudel</span></span></a></li>
@@ -2080,10 +2086,36 @@ function draw() {
 <div class="lesson-grid"><div class="player"><button class="play ep-play" type="button" data-yt="tNACXgC6hxA" data-frame="player-lungo-04" data-titolo="Finalmente Colori - P5js tutorial (YouTube)" aria-controls="player-lungo-04" aria-expanded="false" hidden>▶ Guarda qui</button>
 <div class="player-frame wide" id="player-lungo-04" hidden></div>
 <p>Il lettore contatta YouTube solo dopo il clic. In alternativa <a href="https://www.youtube.com/watch?v=tNACXgC6hxA" rel="noopener">apri su YouTube</a>.</p></div>
-<article class="post" aria-label="Lezione scritta"><h2>La lezione</h2><div class="draft"><p><strong>bozza in revisione</strong> · non pubblicabile</p>
-<p>Impostare i colori delle forme, distinguendo riempimento e contorno.</p>
-<details><summary>Trascrizione automatica · estratto iniziale</summary><p>[da 00:00:00] Ciao Creative coder oggi Vediamo come funzionano i colori in pfi [Musica] finalmente siamo arrivati al punto di colorare il nostro sketch in più Fire questo è più o meno dove eravamo rimasti la volta scorsa e come potrei notare c&#x27;è già una funzione tra le istruzioni che abbiamo dato a p-5 in questo sketch che si occupa di colorare il background Ed è esattamente background ora questa funzione l&#x27;abbiamo già vista un paio di …</p></details></div>
-<h2>Codice correlato</h2><p>codice in preparazione</p></article></div></div></div></section>
+<article class="post article-long" aria-labelledby="titolo-lungo-04" data-articolo="CC-LUN-04">
+<h2 id="titolo-lungo-04">Finalmente, i colori in p5.js</h2>
+<p>Perché lo stesso rettangolo diventa rosso se sposti una sola riga, anche se il giallo è ancora scritto nel codice? Nella puntata Marvin sposta il rettangolo verso destra per mostrare che il riempimento è rosso e coprente. Nella prova sul colore, invece, sposti solo la riga del giallo: il rettangolo resta dov’è.</p>
+<h3>Dal grigio ai tre numeri del colore</h3>
+<p><code>background()</code> dipinge lo sfondo della tela. Nella modalità predefinita di p5.js, RGB sta per rosso, verde e blu: con tre numeri indichi quanto usare di ciascuna componente, in quest’ordine. La scala di ogni componente va da <code>0</code> a <code>255</code>. Marvin prova <code>background(0, 0, 0)</code> per il nero, <code>background(255, 255, 255)</code> per il bianco e <code>background(51, 51, 51)</code> per il grigio scuro. Quando i tre numeri sono uguali puoi scriverne uno solo: <code>background(51)</code> dà lo stesso grigio.</p>
+<h3>Un colore per l’interno, uno per il bordo</h3>
+<p>Con <code>fill()</code> scegli il colore all’interno delle figure. Marvin dà all’ellisse un rosso pieno con <code>fill(255, 0, 0)</code>: il primo numero è al massimo, gli altri due a zero. Il bordo resta nero. All’inizio, infatti, p5.js usa un riempimento bianco e un bordo nero; <code>stroke()</code> cambia il colore del bordo. Per una linea, che non ha un interno da riempire, è <code>stroke()</code> a scegliere il colore del tratto.</p>
+<div class="fix"><p><strong>Precisazione sul video.</strong> A differenza del secchiello di un programma di grafica, <code>fill()</code> non ricolora una figura già disegnata. Vale per le figure che disegni da quel punto in poi, finché non cambi o disattivi il riempimento. Lo stesso vale per il bordo: <code>noStroke()</code> lo toglie alle prossime forme, ma <code>stroke()</code> può riattivarlo prima di disegnare la linea. <code>noFill()</code> toglie invece il riempimento e lascia visibile il bordo, se è attivo.</p></div>
+<h3>Il codice: cambia l’ordine, non il giallo</h3>
+<p><em>Esempio: codice ricostruito dalla spiegazione.</em> Nei materiali non c’è lo sketch originale. Dimensioni, posizioni e valori del verde sono scelti per la prova. Nel <a href="https://editor.p5js.org/">Web Editor di p5.js</a>, sostituisci tutto il contenuto di <code>sketch.js</code> con questo blocco, poi premi Play. <code>setup()</code> raccoglie qui il disegno da eseguire una volta all’avvio.</p>
+<pre class="code" tabindex="0" aria-label="Codice p5.js ricostruito: esempio 1"><code id="codice-lungo-04-1">function setup() {
+  createCanvas(400, 240);
+  background(51);
+
+  noStroke();
+  fill(255, 0, 0);
+  ellipse(110, 110, 120, 100);
+
+  fill(255, 255, 0);
+  rect(180, 65, 150, 100);
+
+  stroke(0, 255, 0);
+  line(45, 205, 355, 205);
+}</code></pre>
+<p class="code-note"><button type="button" class="copy" data-copia="codice-lungo-04-1" data-stato="stato-lungo-04-1" hidden>Copia il codice</button> <span id="stato-lungo-04-1" role="status"></span></p>
+<p>L’ellisse è rossa, il rettangolo giallo e la linea verde. Sposta solo <code>fill(255, 255, 0);</code> subito <strong>dopo</strong> <code>rect(...)</code> e premi di nuovo Play. Il rettangolo diventa rosso: quando p5.js lo disegna, il rosso dell’ellisse è ancora il riempimento in uso. Il giallo arriva troppo tardi per cambiare ciò che è già sulla tela.</p>
+<h3>Fai trasparire lo sfondo</h3>
+<p>Rimetti il giallo prima del rettangolo e usa <code>fill(255, 255, 0, 100)</code>. Il quarto numero, detto <em>alfa</em>, indica l’opacità, cioè quanto il colore copre ciò che ha sotto. Con <code>255</code> copre del tutto; con <code>0</code> è invisibile; con <code>100</code> lascia vedere parte dello sfondo. Per un grigio con opacità ridotta bastano due numeri: per esempio, <code>fill(220, 100)</code> usa il grigio <code>220</code> con alfa <code>100</code>.</p>
+<p><strong>Variante della prova del video.</strong> Se vuoi vedere il solo bordo del rettangolo, sostituisci la riga del giallo con <code>noFill();</code> e aggiungi <code>stroke(255);</code> prima di <code>rect(...)</code>. Qui <code>fill()</code> con alfa zero renderebbe invisibile l’interno, ma <code>noFill()</code> dice a p5.js di non disegnarlo. Senza riattivare il bordo, il rettangolo non si vedrebbe affatto.</p>
+</article></div></div></div></section>
 <section class="page canvas lesson" id="lungo-05" aria-labelledby="h-lungo-05" data-title="Gestire gli Errori, Console e Commenti - P5js tutorial · Coding Canvas">
 <header class="top" data-identity-header><a class="skip-link" href="#h-lungo-05">Salta al contenuto</a><div class="identity-row wrap"><a class="identity-brand" href="#coding" data-brand="Coding Canvas"><img class="cc-logo" src="brand/coding-canvas-logo-v2.png" width="34" height="34" alt="Coding Canvas"><span aria-hidden="true">Coding Canvas</span></a><button type="button" data-menu-toggle data-close="Chiudi menu" aria-controls="menu-lungo-05" aria-expanded="false" hidden>Menu</button><div id="menu-lungo-05" data-menu-panel><nav class="identity-local" aria-label="Sezioni"><a id="nav-lungo-05-video" data-section-link href="#video">Video</a><a id="nav-lungo-05-raggio" data-section-link href="#raggio">Percorso guidato</a><a id="nav-lungo-05-esercizi" data-section-link href="#esercizi">Esercizi</a></nav><nav class="identity-cross" aria-label="Altre identità"><span aria-hidden="true">Altre identità</span><a id="lungo-05-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a><a id="lungo-05-art" href="#galleria">Art Marvin</a></nav></div></div></header>
 <div class="wrap long-lesson"><div class="back"><a class="hit" data-route-back href="#ep-05">← Tutti i video</a></div>
@@ -2091,10 +2123,39 @@ function draw() {
 <div class="lesson-grid"><div class="player"><button class="play ep-play" type="button" data-yt="OdrM3caAxXw" data-frame="player-lungo-05" data-titolo="Gestire gli Errori, Console e Commenti - P5js tutorial (YouTube)" aria-controls="player-lungo-05" aria-expanded="false" hidden>▶ Guarda qui</button>
 <div class="player-frame wide" id="player-lungo-05" hidden></div>
 <p>Il lettore contatta YouTube solo dopo il clic. In alternativa <a href="https://www.youtube.com/watch?v=OdrM3caAxXw" rel="noopener">apri su YouTube</a>.</p></div>
-<article class="post" aria-label="Lezione scritta"><h2>La lezione</h2><div class="draft"><p><strong>bozza in revisione</strong> · non pubblicabile</p>
-<p>Leggere la console per capire gli errori e usare i commenti per annotare il codice.</p>
-<details><summary>Trascrizione automatica · estratto iniziale</summary><p>[da 00:00:00] oggi Vediamo come gestire gli errori in console e a cosa servono i commenti [Musica] Ok ormai siamo già al quarto video di questa serie su come imparare a programmare un five Però finora non abbiamo trattato ancora una cosa molto importante ossia Che cos&#x27;è la console e a cosa serve questo il nostro sketch su cui abbiamo già lavorato in precedenza lo ha aggiustato un pochino ma è lo stesso sketch dell&#x27;altra volta bene o …</p></details></div>
-<h2>Codice correlato</h2><p>codice in preparazione</p></article></div></div></div></section>
+<article class="post article-long" aria-labelledby="titolo-lungo-05" data-articolo="CC-LUN-05">
+<h2 id="titolo-lungo-05">Errori, console e commenti in p5.js</h2>
+<p>Se premi Play e l’ellisse non compare, da dove cominci a cercare l’errore? Sotto il codice, il Web Editor ha un riquadro per i messaggi: la <em>console</em>. Marvin ci scrive «Ciao» con <code>print()</code>, poi guasta il disegno di proposito per vedere che cosa segnala la console.</p>
+<h3>Parti da un disegno che funziona</h3>
+<p><em>Esempio: codice ricostruito dalla spiegazione.</em> Nei materiali non c’è lo sketch originale. Qui il disegno è semplificato: bastano un’ellisse, un rettangolo e una linea per rifare le prove. Nel <a href="https://editor.p5js.org/">Web Editor di p5.js</a>, sostituisci tutto il contenuto di <code>sketch.js</code> con questo blocco e premi Play. p5.js esegue le istruzioni raccolte in <code>setup()</code> una volta all’avvio. Cerca <code>Ciao</code> nella console, non sulla tela.</p>
+<pre class="code" tabindex="0" aria-label="Codice p5.js ricostruito: esempio 1"><code id="codice-lungo-05-1">function setup() {
+  createCanvas(400, 240);
+  background(51);
+  print(&#x27;Ciao&#x27;);
+
+  // Disegna un’ellisse rossa al centro della tela.
+  noStroke();
+  fill(255, 0, 0);
+  ellipse(200, 120, 120, 80);
+
+  fill(255, 255, 0);
+  rect(285, 70, 75, 100);
+
+  stroke(165, 230, 120);
+  line(45, 195, 355, 195);
+
+  /* Da fare: aggiungere altre linee
+     e provare un colore diverso per ciascuna. */
+}</code></pre>
+<p class="code-note"><button type="button" class="copy" data-copia="codice-lungo-05-1" data-stato="stato-lungo-05-1" hidden>Copia il codice</button> <span id="stato-lungo-05-1" role="status"></span></p>
+<h3>Leggi il messaggio, poi torna alla riga</h3>
+<p>Fai una modifica per volta: premi Play, leggi la console e ripristina la riga corretta prima della prova seguente.</p>
+<p>1. Scrivi <code>ellise</code> al posto di <code>ellipse</code>. È un <code>ReferenceError</code>, un errore di riferimento: JavaScript capisce che gli chiedi di usare un nome, ma non trova niente con quel nome. Anche <code>createcanvas</code> al posto di <code>createCanvas</code> produce un errore del genere: in JavaScript maiuscole e minuscole contano. Nel video p5.js suggerisce il nome corretto e rimanda al manuale; il testo del messaggio può cambiare. 2. In <code>ellipse(200, 120, 120, 80);</code>, togli soltanto la parentesi di chiusura. È un <code>SyntaxError</code>, un errore nelle regole con cui si scrive il codice: JavaScript non riesce a leggerlo come un programma valido. Un’indicazione come <code>sketch.js:13:28</code> significa «file <code>sketch.js</code>, riga 13, colonna 28». I numeri nel tuo esempio possono essere diversi. 3. In <code>stroke(165, 230, 120);</code>, togli la prima virgola, quella dopo <code>165</code>. Nel video il messaggio suggerisce che manchi una parentesi; la causa è invece la virgola mancante. Anche quando il suggerimento non indovina la causa, la posizione è un buon posto da cui cominciare a cercare.</p>
+<div class="fix"><p><strong>Precisazione sul video.</strong> Nella prova di Marvin, togliere il punto e virgola alla fine della chiamata non causa un errore. JavaScript può inserirlo da sé in certi casi; un a capo però non chiude sempre un’istruzione. Le virgole fra i valori passati alla funzione non seguono quella regola.</p></div>
+<h3>Fai sparire il rettangolo senza cancellarlo</h3>
+<p>I commenti sono note che JavaScript non esegue. <code>//</code> rende commento il resto della riga; <code>/*</code> apre un commento che termina al primo <code>*/</code>, anche se va a capo. Puoi usarli per spiegare un pezzo di codice a chi ci lavora con te, annotare qualcosa da fare o mettere temporaneamente da parte delle istruzioni.</p>
+<p>Metti <code>//</code> davanti alle due righe consecutive <code>fill(255, 255, 0);</code> e <code>rect(285, 70, 75, 100);</code>, poi premi Play. Resteranno l’ellisse e la linea; il rettangolo sparirà. Per farlo tornare, togli i due <code>//</code> e premi di nuovo Play. Nel video Marvin seleziona entrambe le righe e usa <code>Ctrl</code> + <code>/</code> (<code>Cmd</code> + <code>/</code> su Mac); puoi anche scrivere i segni a mano. La console ti aiuta a capire perché il disegno si è fermato; i commenti ti permettono di provare quale pezzo del disegno cambia, senza doverlo riscrivere.</p>
+</article></div></div></div></section>
 <section class="page canvas lesson" id="lungo-06" aria-labelledby="h-lungo-06" data-title="VARIABILI e  OPERATORI DI INCREMENTO in Javascript - P5js tutorial · Coding Canvas">
 <header class="top" data-identity-header><a class="skip-link" href="#h-lungo-06">Salta al contenuto</a><div class="identity-row wrap"><a class="identity-brand" href="#coding" data-brand="Coding Canvas"><img class="cc-logo" src="brand/coding-canvas-logo-v2.png" width="34" height="34" alt="Coding Canvas"><span aria-hidden="true">Coding Canvas</span></a><button type="button" data-menu-toggle data-close="Chiudi menu" aria-controls="menu-lungo-06" aria-expanded="false" hidden>Menu</button><div id="menu-lungo-06" data-menu-panel><nav class="identity-local" aria-label="Sezioni"><a id="nav-lungo-06-video" data-section-link href="#video">Video</a><a id="nav-lungo-06-raggio" data-section-link href="#raggio">Percorso guidato</a><a id="nav-lungo-06-esercizi" data-section-link href="#esercizi">Esercizi</a></nav><nav class="identity-cross" aria-label="Altre identità"><span aria-hidden="true">Altre identità</span><a id="lungo-06-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a><a id="lungo-06-art" href="#galleria">Art Marvin</a></nav></div></div></header>
 <div class="wrap long-lesson"><div class="back"><a class="hit" data-route-back href="#ep-06">← Tutti i video</a></div>
@@ -2102,10 +2163,53 @@ function draw() {
 <div class="lesson-grid"><div class="player"><button class="play ep-play" type="button" data-yt="9Icw051s68I" data-frame="player-lungo-06" data-titolo="VARIABILI e  OPERATORI DI INCREMENTO in Javascript - P5js tutorial (YouTube)" aria-controls="player-lungo-06" aria-expanded="false" hidden>▶ Guarda qui</button>
 <div class="player-frame wide" id="player-lungo-06" hidden></div>
 <p>Il lettore contatta YouTube solo dopo il clic. In alternativa <a href="https://www.youtube.com/watch?v=9Icw051s68I" rel="noopener">apri su YouTube</a>.</p></div>
-<article class="post" aria-label="Lezione scritta"><h2>La lezione</h2><div class="draft"><p><strong>bozza in revisione</strong> · non pubblicabile</p>
-<p>Conservare valori nelle variabili e modificarli con gli operatori di incremento.</p>
-<details><summary>Trascrizione automatica · estratto iniziale</summary><p>[da 00:00:00] oggi Vedremo cosa sono le variabili in JavaScript e finalmente riusciremo a creare un&#x27;animazione nel nostro sketch Io sono artificial Marvin e questo è coding Canvas [Musica] Ok Prima di iniziare a spiegare che cosa sono le variabili però volevo fermarmi un attimo su come funziona per bene il nostro sketch di pfi che cosa succede nel nostro sketch Dipi Five quando premiamo il pulsante Play finora magari …</p></details></div>
-<h2>Codice correlato</h2><p>codice in preparazione</p></article></div></div></div></section>
+<article class="post article-long" aria-labelledby="titolo-lungo-06" data-articolo="CC-LUN-06">
+<h2 id="titolo-lungo-06">Variabili e operatori di incremento in p5.js</h2>
+<p>Come fai a muovere un cerchio se p5.js ripete sempre le stesse istruzioni? Nella puntata Marvin fa prima seguire al cerchio il mouse, poi lo fa muovere da solo. Il comando <code>ellipse()</code> disegna il cerchio: per spostarlo basta cambiare le coordinate, cioè i numeri che indicano dove si trova il suo centro.</p>
+<h3>Ridisegnare non basta per animare</h3>
+<p>Quando premi Play, p5.js chiama <code>setup()</code> una volta: qui ci serve per creare la tela. Poi chiama <code>draw()</code> ripetutamente. Ogni giro produce un <em>fotogramma</em>, cioè una singola immagine dell’animazione. Se in <code>draw()</code> dipingi lo sfondo e disegni il cerchio sempre nello stesso punto, ogni immagine è uguale alla precedente.</p>
+<p>Una <em>variabile</em> è un nome con cui conservi e ritrovi un valore. p5.js ne aggiorna alcune per te: <code>mouseX</code> e <code>mouseY</code> indicano la posizione del puntatore lungo i due assi della tela. Se le passi a <code>ellipse()</code> al posto di due numeri fissi, il cerchio segue il puntatore. Con <code>frameCount</code>, il contatore dei fotogrammi, al posto di <code>mouseX</code>, il centro del cerchio avanza verso destra anche se lasci fermo il mouse. Prima o poi esce dalla tela.</p>
+<h3>Disegna una scia con il mouse</h3>
+<p><em>Esempio: codice ricostruito dalla spiegazione.</em> Nei materiali non c’è lo sketch originale. Dimensioni e valori non esplicitati nel parlato sono scelti per la prova. Nel <a href="https://editor.p5js.org/">Web Editor di p5.js</a>, sostituisci tutto il contenuto di <code>sketch.js</code> con questo blocco, poi premi Play.</p>
+<pre class="code" tabindex="0" aria-label="Codice p5.js ricostruito: esempio 1"><code id="codice-lungo-06-1">function setup() {
+  createCanvas(400, 300);
+  background(255);
+}
+
+function draw() {
+  noStroke();
+  fill(0, 60);
+  ellipse(mouseX, mouseY, 20, 20);
+}
+
+function mouseClicked() {
+  background(255);
+}</code></pre>
+<p class="code-note"><button type="button" class="copy" data-copia="codice-lungo-06-1" data-stato="stato-lungo-06-1" hidden>Copia il codice</button> <span id="stato-lungo-06-1" role="status"></span></p>
+<p>Muovi il puntatore sulla tela: ogni cerchio resta dov’è stato disegnato, perché lo sfondo bianco si dipinge una sola volta in <code>setup()</code>. Il secondo numero in <code>fill(0, 60)</code> rende il nero semitrasparente: le impronte sovrapposte appaiono più scure. Un clic richiama <code>mouseClicked()</code> e ridipinge lo sfondo, cancellando la scia accumulata. Sposta <code>background(255);</code> da <code>setup()</code> all’inizio di <code>draw()</code> e ripremi Play: ora vedi il cerchio che segue il mouse, ma ogni fotogramma copre la scia del precedente.</p>
+<p>Nel video Marvin osserva anche <code>mouseIsPressed</code>, che vale <code>true</code> quando un pulsante del mouse è premuto e <code>false</code> altrimenti. Lo legge nella console con <code>console.log(mouseIsPressed)</code>. La differenza si vede nel codice: leggere la variabile dentro <code>draw()</code> controlla il pulsante a ogni giro; <code>mouseClicked()</code> esegue le istruzioni quando avviene un clic.</p>
+<div class="fix"><p><strong>Precisazione sul video.</strong> <code>console.log()</code> è un metodo della console, cioè un comando messo a disposizione dall’ambiente in cui gira il codice (qui il browser). Non è una funzione di p5.js come <code>print()</code>.</p></div>
+<h3>Fai avanzare il cerchio senza il mouse</h3>
+<p><code>let coordinataX = 100;</code> dichiara una variabile (introduce il nome <code>coordinataX</code>) e la inizializza (le dà il primo valore, <code>100</code>). Il segno <code>=</code> assegna il valore a destra al nome a sinistra. Non sta dicendo che i due lati sono uguali: <code>coordinataX = coordinataX + 1;</code> legge il numero attuale, gli somma uno e salva il risultato con lo stesso nome.</p>
+<p><em>Secondo esempio: codice ricostruito dalla spiegazione.</em> Il video mostra anche un passaggio in cui usa il valore aggiornato sull’asse verticale. Qui lo usiamo per la posizione orizzontale, in accordo con il nome <code>coordinataX</code>. Per provare, sostituisci tutto il contenuto di <code>sketch.js</code> con questo secondo blocco e premi Play.</p>
+<pre class="code" tabindex="0" aria-label="Codice p5.js ricostruito: esempio 2"><code id="codice-lungo-06-2">let coordinataX = 100;
+const dimensione = 40;
+
+function setup() {
+  createCanvas(400, 300);
+}
+
+function draw() {
+  background(220);
+  ellipse(coordinataX, 150, dimensione, dimensione);
+  coordinataX = coordinataX + 1;
+}</code></pre>
+<p class="code-note"><button type="button" class="copy" data-copia="codice-lungo-06-2" data-stato="stato-lungo-06-2" hidden>Copia il codice</button> <span id="stato-lungo-06-2" role="status"></span></p>
+<p>Il centro parte da <code>x = 100</code>. La prima volta p5.js disegna il cerchio e solo dopo porta <code>coordinataX</code> a <code>101</code>, che userà al giro successivo. Sostituisci l’ultima istruzione con <code>coordinataX += 1;</code> e premi di nuovo Play: il movimento resta lo stesso. Se scrivi <code>coordinataX -= 1;</code> al suo posto, il cerchio si sposta verso sinistra. Nel video compaiono anche <code>*=</code>, <code>/=</code> e <code>%=</code>: moltiplicano, dividono o calcolano il resto della divisione, poi salvano il nuovo valore nella stessa variabile.</p>
+<h3>Dichiarare una variabile: quale parola usare e dove scriverla</h3>
+<p><code>dimensione</code> compare due volte dentro <code>ellipse()</code> perché decide sia la larghezza sia l’altezza. Se cambi <code>40</code> in <code>60</code> nella dichiarazione, al prossimo avvio crescono entrambe. Il codice usa <code>const</code> perché nessuna istruzione riassegna quella misura mentre gira il programma. Se invece cambi <code>let</code> in <code>const</code> sulla prima riga, l’incremento di <code>coordinataX</code> dà un errore: stai cercando di riassegnare una costante.</p>
+<div class="fix"><p><strong>Precisazione sul video.</strong> Anche <code>var</code> funzionerebbe al posto di <code>let</code> nella prima riga di questo esempio, ma i due non sono sempre intercambiabili. Qui <code>coordinataX</code> è dichiarata fuori dalle funzioni, quindi <code>draw()</code> può leggerla e aggiornarla. Se sposti tutta la dichiarazione dentro <code>setup()</code>, il nome resta accessibile lì dentro: quando <code>draw()</code> prova a usarlo, non lo trova. Per muovere il cerchio, il numero deve cambiare a ogni giro e il giro successivo deve poter leggere il nuovo valore.</p></div>
+</article></div></div></div></section>
 <section class="page canvas lesson" id="lungo-07" aria-labelledby="h-lungo-07" data-title="La Funzione random() - P5js tutorial · Coding Canvas">
 <header class="top" data-identity-header><a class="skip-link" href="#h-lungo-07">Salta al contenuto</a><div class="identity-row wrap"><a class="identity-brand" href="#coding" data-brand="Coding Canvas"><img class="cc-logo" src="brand/coding-canvas-logo-v2.png" width="34" height="34" alt="Coding Canvas"><span aria-hidden="true">Coding Canvas</span></a><button type="button" data-menu-toggle data-close="Chiudi menu" aria-controls="menu-lungo-07" aria-expanded="false" hidden>Menu</button><div id="menu-lungo-07" data-menu-panel><nav class="identity-local" aria-label="Sezioni"><a id="nav-lungo-07-video" data-section-link href="#video">Video</a><a id="nav-lungo-07-raggio" data-section-link href="#raggio">Percorso guidato</a><a id="nav-lungo-07-esercizi" data-section-link href="#esercizi">Esercizi</a></nav><nav class="identity-cross" aria-label="Altre identità"><span aria-hidden="true">Altre identità</span><a id="lungo-07-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a><a id="lungo-07-art" href="#galleria">Art Marvin</a></nav></div></div></header>
 <div class="wrap long-lesson"><div class="back"><a class="hit" data-route-back href="#ep-07">← Tutti i video</a></div>
@@ -2282,6 +2386,46 @@ function draw() {
 <p>Provare il rilevamento della posa con p5.js e ml5.js, a partire dai punti del corpo stimati dal modello.</p>
 <details><summary>Trascrizione automatica · estratto iniziale</summary><p>[da 00:00:00] Ciao Creative Coder, oggi vediamo come insegnare al computer a guardarci ma senza giudicarci. Io sono Artificial Marvin e questo è Coding Canvas. Avete presente quando guardate i dietro delle quinte dei film, vedete gli attori con delle tutine ridicole addosso, piene di pallini, prima che vengano aggiunti gli effetti speciali? Ecco, oggi facciamo la stessa cosa, ma senza tutina ridicola, senza marker e direttamente nel browser usando ML5 e P5JS. Quindi …</p></details></div>
 <h2>Codice correlato</h2><p>codice in preparazione</p></article></div></div></div></section>
+<section class="page art artwork" id="opera-mastodon-beetle" lang="en" aria-labelledby="h-opera-mastodon-beetle" data-title="Beetle · Art Marvin">
+<header class="top" data-identity-header><a class="skip-link" href="#h-opera-mastodon-beetle">Skip to content</a><div class="identity-row wrap"><a class="identity-brand" href="#galleria" data-brand="Art Marvin"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark-am"/></svg>Art Marvin</a><button type="button" data-menu-toggle data-close="Close menu" aria-controls="menu-opera-mastodon-beetle" aria-expanded="false" hidden>Menu</button><div id="menu-opera-mastodon-beetle" data-menu-panel><nav class="identity-local" aria-label="Sections"><a id="nav-opera-mastodon-beetle-works" data-section-link href="#works">Works</a><a id="nav-opera-mastodon-beetle-about" data-section-link href="#about">About</a></nav><nav class="identity-cross" aria-label="Other identities"><span aria-hidden="true">Other identities</span><a id="opera-mastodon-beetle-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a><a id="opera-mastodon-beetle-coding" href="#coding">Coding Canvas</a></nav></div></div></header>
+<div class="wrap artwork-stage">
+  <div class="artwork-panel"><a class="hit back" data-route-back href="#galleria">← All works</a>
+  <p class="meta kicker">Image · <time datetime="2021-08-13">2021</time></p><h1 tabindex="-1" id="h-opera-mastodon-beetle">Beetle</h1><p>Processing</p></div>
+  <div class="artwork-visual"><img src="opere/mastodon/beetle.webp" alt="Beetle — artwork coded in Processing" width="1440" height="1440" loading="lazy"></div>
+</div>
+</section>
+<section class="page art artwork" id="opera-mastodon-dancer" lang="en" aria-labelledby="h-opera-mastodon-dancer" data-title="Dancer · Art Marvin">
+<header class="top" data-identity-header><a class="skip-link" href="#h-opera-mastodon-dancer">Skip to content</a><div class="identity-row wrap"><a class="identity-brand" href="#galleria" data-brand="Art Marvin"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark-am"/></svg>Art Marvin</a><button type="button" data-menu-toggle data-close="Close menu" aria-controls="menu-opera-mastodon-dancer" aria-expanded="false" hidden>Menu</button><div id="menu-opera-mastodon-dancer" data-menu-panel><nav class="identity-local" aria-label="Sections"><a id="nav-opera-mastodon-dancer-works" data-section-link href="#works">Works</a><a id="nav-opera-mastodon-dancer-about" data-section-link href="#about">About</a></nav><nav class="identity-cross" aria-label="Other identities"><span aria-hidden="true">Other identities</span><a id="opera-mastodon-dancer-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a><a id="opera-mastodon-dancer-coding" href="#coding">Coding Canvas</a></nav></div></div></header>
+<div class="wrap artwork-stage">
+  <div class="artwork-panel"><a class="hit back" data-route-back href="#galleria">← All works</a>
+  <p class="meta kicker">Image · <time datetime="2021-08-14">2021</time></p><h1 tabindex="-1" id="h-opera-mastodon-dancer">Dancer</h1><p>Processing</p></div>
+  <div class="artwork-visual"><img src="opere/mastodon/dancer.webp" alt="Dancer — artwork coded in Processing" width="1440" height="1440" loading="lazy"></div>
+</div>
+</section>
+<section class="page art artwork" id="opera-mastodon-dragonfly" lang="en" aria-labelledby="h-opera-mastodon-dragonfly" data-title="Dragonfly · Art Marvin">
+<header class="top" data-identity-header><a class="skip-link" href="#h-opera-mastodon-dragonfly">Skip to content</a><div class="identity-row wrap"><a class="identity-brand" href="#galleria" data-brand="Art Marvin"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark-am"/></svg>Art Marvin</a><button type="button" data-menu-toggle data-close="Close menu" aria-controls="menu-opera-mastodon-dragonfly" aria-expanded="false" hidden>Menu</button><div id="menu-opera-mastodon-dragonfly" data-menu-panel><nav class="identity-local" aria-label="Sections"><a id="nav-opera-mastodon-dragonfly-works" data-section-link href="#works">Works</a><a id="nav-opera-mastodon-dragonfly-about" data-section-link href="#about">About</a></nav><nav class="identity-cross" aria-label="Other identities"><span aria-hidden="true">Other identities</span><a id="opera-mastodon-dragonfly-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a><a id="opera-mastodon-dragonfly-coding" href="#coding">Coding Canvas</a></nav></div></div></header>
+<div class="wrap artwork-stage">
+  <div class="artwork-panel"><a class="hit back" data-route-back href="#galleria">← All works</a>
+  <p class="meta kicker">Image · <time datetime="2021-08-15">2021</time></p><h1 tabindex="-1" id="h-opera-mastodon-dragonfly">Dragonfly</h1><p>Processing</p></div>
+  <div class="artwork-visual"><img src="opere/mastodon/dragonfly.webp" alt="Dragonfly — artwork coded in Processing" width="1440" height="1440" loading="lazy"></div>
+</div>
+</section>
+<section class="page art artwork" id="opera-mastodon-bull" lang="en" aria-labelledby="h-opera-mastodon-bull" data-title="Bull · Art Marvin">
+<header class="top" data-identity-header><a class="skip-link" href="#h-opera-mastodon-bull">Skip to content</a><div class="identity-row wrap"><a class="identity-brand" href="#galleria" data-brand="Art Marvin"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark-am"/></svg>Art Marvin</a><button type="button" data-menu-toggle data-close="Close menu" aria-controls="menu-opera-mastodon-bull" aria-expanded="false" hidden>Menu</button><div id="menu-opera-mastodon-bull" data-menu-panel><nav class="identity-local" aria-label="Sections"><a id="nav-opera-mastodon-bull-works" data-section-link href="#works">Works</a><a id="nav-opera-mastodon-bull-about" data-section-link href="#about">About</a></nav><nav class="identity-cross" aria-label="Other identities"><span aria-hidden="true">Other identities</span><a id="opera-mastodon-bull-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a><a id="opera-mastodon-bull-coding" href="#coding">Coding Canvas</a></nav></div></div></header>
+<div class="wrap artwork-stage">
+  <div class="artwork-panel"><a class="hit back" data-route-back href="#galleria">← All works</a>
+  <p class="meta kicker">Image · <time datetime="2021-08-16">2021</time></p><h1 tabindex="-1" id="h-opera-mastodon-bull">Bull</h1><p>Processing</p></div>
+  <div class="artwork-visual"><img src="opere/mastodon/bull.webp" alt="Bull — artwork coded in Processing" width="1440" height="1440" loading="lazy"></div>
+</div>
+</section>
+<section class="page art artwork" id="opera-mastodon-runner" lang="en" aria-labelledby="h-opera-mastodon-runner" data-title="Runner · Art Marvin">
+<header class="top" data-identity-header><a class="skip-link" href="#h-opera-mastodon-runner">Skip to content</a><div class="identity-row wrap"><a class="identity-brand" href="#galleria" data-brand="Art Marvin"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark-am"/></svg>Art Marvin</a><button type="button" data-menu-toggle data-close="Close menu" aria-controls="menu-opera-mastodon-runner" aria-expanded="false" hidden>Menu</button><div id="menu-opera-mastodon-runner" data-menu-panel><nav class="identity-local" aria-label="Sections"><a id="nav-opera-mastodon-runner-works" data-section-link href="#works">Works</a><a id="nav-opera-mastodon-runner-about" data-section-link href="#about">About</a></nav><nav class="identity-cross" aria-label="Other identities"><span aria-hidden="true">Other identities</span><a id="opera-mastodon-runner-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a><a id="opera-mastodon-runner-coding" href="#coding">Coding Canvas</a></nav></div></div></header>
+<div class="wrap artwork-stage">
+  <div class="artwork-panel"><a class="hit back" data-route-back href="#galleria">← All works</a>
+  <p class="meta kicker">Image · <time datetime="2021-08-18">2021</time></p><h1 tabindex="-1" id="h-opera-mastodon-runner">Runner</h1><p>Processing</p></div>
+  <div class="artwork-visual"><img src="opere/mastodon/runner.webp" alt="Runner — artwork coded in Processing" width="1440" height="1440" loading="lazy"></div>
+</div>
+</section>
 <section class="page art artwork" id="opera-autism" lang="en" aria-labelledby="h-opera-autism" data-title="Autism · Art Marvin">
 <header class="top" data-identity-header><a class="skip-link" href="#h-opera-autism">Skip to content</a><div class="identity-row wrap"><a class="identity-brand" href="#galleria" data-brand="Art Marvin"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark-am"/></svg>Art Marvin</a><button type="button" data-menu-toggle data-close="Close menu" aria-controls="menu-opera-autism" aria-expanded="false" hidden>Menu</button><div id="menu-opera-autism" data-menu-panel><nav class="identity-local" aria-label="Sections"><a id="nav-opera-autism-works" data-section-link href="#works">Works</a><a id="nav-opera-autism-about" data-section-link href="#about">About</a></nav><nav class="identity-cross" aria-label="Other identities"><span aria-hidden="true">Other identities</span><a id="opera-autism-home" href="../home-a-prototipo-locale/index.html">Giovanni Nuzzi</a><a id="opera-autism-coding" href="#coding">Coding Canvas</a></nav></div></div></header>
 <div class="wrap artwork-stage" data-artwork-stage="autism" data-artwork-module="autism">
